@@ -1,7 +1,9 @@
 ---
-title:  "Tutorial for the Lean 4 Library physicslib4"
+title:  "Tutorial for the Lean 4 Library hilbert6"
 date:   2026-11-01 10:00:00 +0100
 categories: aqft
+redirect_from:
+  - /aqft/physicslib4-tutorial/
 ---
 
 <style>
@@ -48,8 +50,8 @@ html[data-theme="dark"] .tutorial { --tut-accent: #5eead4; --tut-accent-bg: rgba
 <div class="tutorial" markdown="1">
 
 This tutorial introduces algebraic quantum field theory and its formalisation in Lean 4, through the
-definitions and theorems of [physicslib4](https://github.com/physicslib/physicslib4). It is the single-page
-version of the [physicslib4 tutorial](https://physicslib.github.io/physicslib4/tutorial/), and has four parts:
+definitions and theorems of [hilbert6](https://github.com/hilbert6/hilbert6). It is the single-page
+version of the [hilbert6 tutorial](https://hilbert6.org/tutorial/), and has four parts:
 
 1. [AQFT in brief](#aqft-in-brief): nets of local algebras, the Haag–Kastler axioms, states and the GNS
    construction, for a reader who knows quantum mechanics and special relativity.
@@ -148,7 +150,7 @@ the supports of $$f$$ and $$g$$ are spacelike separated: a first sign of the loc
 </div>
 
 **In the library:** the net, with its axioms, is the structure
-`Physicslib4.AQFT.HaagKastler.HaagKastlerNet`.
+`Hilbert6.AQFT.HaagKastler.HaagKastlerNet`.
 
 ## 1.2 Regions of spacetime
 
@@ -261,9 +263,9 @@ $$I^-(q_k) \subseteq I^-(q)$$. Then both diamonds lie in $$I^+(p) \cap I^-(q)$$.
 
 </div>
 
-**In the library:** `Physicslib4.MinkowskiSpacetime`, with the Alexandrov topology
-`Physicslib4.Spacetime.alexandrovTopology` and the diamonds
-`Physicslib4.Spacetime.chronologicalDiamond`.
+**In the library:** `Hilbert6.MinkowskiSpacetime`, with the Alexandrov topology
+`Hilbert6.Spacetime.alexandrovTopology` and the diamonds
+`Hilbert6.Spacetime.chronologicalDiamond`.
 
 ## 1.3 C\*-algebras of observables
 
@@ -348,7 +350,7 @@ $$1$$, and it is not $$0$$ because $$\mathbf{1} \neq 0$$ in a nonzero algebra.
 </div>
 
 **In the library:** C\*-algebras are Mathlib's class `CStarAlgebra` (unital, complex); the net assigns
-one to each diamond in `Physicslib4.AQFT.HaagKastler.LocalNet`.
+one to each diamond in `Hilbert6.AQFT.HaagKastler.LocalNet`.
 
 ## 1.4 The axioms
 
@@ -501,9 +503,9 @@ in $$\mathbf{B}_1$$ took place, so the measurement cannot be used to send a sign
 
 </div>
 
-**In the library:** `Physicslib4.AQFT.HaagKastler.LocalNet`, `Physicslib4.AQFT.HaagKastler.Isotony`,
-`Physicslib4.AQFT.HaagKastler.LocalCommutativity`, `Physicslib4.AQFT.HaagKastler.QuasilocalAlgebra`
-and `Physicslib4.AQFT.HaagKastler.LorentzCovariance`.
+**In the library:** `Hilbert6.AQFT.HaagKastler.LocalNet`, `Hilbert6.AQFT.HaagKastler.Isotony`,
+`Hilbert6.AQFT.HaagKastler.LocalCommutativity`, `Hilbert6.AQFT.HaagKastler.QuasilocalAlgebra`
+and `Hilbert6.AQFT.HaagKastler.LorentzCovariance`.
 
 ## 1.5 States and the GNS construction
 
@@ -648,8 +650,8 @@ it.
 
 </div>
 
-**In the library:** `Physicslib4.GNS.State`, `Physicslib4.GNS.gns_construction`, and for the vacuum
-`Physicslib4.AQFT.HaagKastler.HaagKastlerNet.IsVacuumState`.
+**In the library:** `Hilbert6.GNS.State`, `Hilbert6.GNS.gns_construction`, and for the vacuum
+`Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsVacuumState`.
 
 ## 1.6 What this project sharpens
 
@@ -714,9 +716,9 @@ $$10$$, so no diamond of $$M$$ contains both.
 
 </div>
 
-**In the library:** the curved-spacetime net is `Physicslib4.AQFT.HaagKastlerCurved.HaagKastlerNet`,
+**In the library:** the curved-spacetime net is `Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet`,
 and the physical principle of the quasilocal algebra is
-`Physicslib4.AQFT.HaagKastler.ObservableCorrespondence`.
+`Hilbert6.AQFT.HaagKastler.ObservableCorrespondence`.
 
 ## 1.7 Further reading
 
@@ -728,7 +730,7 @@ and the physical principle of the quasilocal algebra is
   hyperbolic spacetimes at once.
 * Rafael Grossi, "[Entanglement in Algebraic Quantum Field Theories](https://arxiv.org/abs/2410.16599)", arXiv:2410.16599, 2024. A clear introduction to C\*-algebras, states, the GNS construction and
   nets, whose proof of the GNS theorem the blueprint follows.
-* The [physicslib4 blueprint](https://physicslib.github.io/physicslib4/blueprint/). Chapters 1 to 9
+* The [hilbert6 blueprint](https://hilbert6.org/blueprint/). Chapters 1 to 9
   discuss each 1964 axiom and the choices made in sharpening it; Chapter 10 states the sharpened
   axioms and the results proved about them.
 
@@ -793,11 +795,11 @@ is checked. Here it is for the theorem that the algebra of the empty region is c
 consequence of Axiom 1:
 
 ```lean
-open Physicslib4.AQFT.HaagKastler in
+open Hilbert6.AQFT.HaagKastler in
 #print axioms LocalNet.mul_comm_algebra_empty
 ```
 
-<pre class="lean-output">&#x27;Physicslib4.AQFT.HaagKastler.LocalNet.mul_comm_algebra_empty&#x27; depends on axioms: [propext,
+<pre class="lean-output">&#x27;Hilbert6.AQFT.HaagKastler.LocalNet.mul_comm_algebra_empty&#x27; depends on axioms: [propext,
  Classical.choice,
  Quot.sound]</pre>
 
@@ -880,7 +882,7 @@ organised in _namespaces_ ([section 7](#lean-in-brief-mathlib)); the command bel
 short names available, and all the code that follows uses them.
 
 ```lean
-open Physicslib4 Spacetime AQFT.HaagKastler
+open Hilbert6 Spacetime AQFT.HaagKastler
 ```
 
 ```lean
@@ -898,7 +900,7 @@ The diamond $$I^+(p) \cap I^-(q)$$ of chapter 1 is, in the library, the _chronol
 #check chronologicalDiamond
 ```
 
-<pre class="lean-output">Physicslib4.Spacetime.chronologicalDiamond (M : Spacetime) (t : M.TimeOrientation) (p q : M.Carrier) : Set M.Carrier</pre>
+<pre class="lean-output">Hilbert6.Spacetime.chronologicalDiamond (M : Spacetime) (t : M.TimeOrientation) (p q : M.Carrier) : Set M.Carrier</pre>
 
 This is the form in which the library writes its declarations: the name, then the arguments, each
 in parentheses with its type, then a colon and the type of the result. Here the result is a set of
@@ -926,7 +928,7 @@ types, and an observable of `B` is a term `a : U.algebra B`, whose type depends 
 #check LocalNet.algebra
 ```
 
-<pre class="lean-output">Physicslib4.AQFT.HaagKastler.LocalNet.algebra.{u_1} (self : LocalNet) :
+<pre class="lean-output">Hilbert6.AQFT.HaagKastler.LocalNet.algebra.{u_1} (self : LocalNet) :
   Set StandardMinkowskiSpacetime.Carrier → Type u_1</pre>
 
 (The `u_1` is a universe level; [section 5](#lean-in-brief-structures) explains it.)
@@ -1001,7 +1003,7 @@ objects and hypotheses of the statement. Here is one from the library, as `#chec
 #check causallyPrecedes_of_chronologicallyPrecedes
 ```
 
-<pre class="lean-output">Physicslib4.Spacetime.causallyPrecedes_of_chronologicallyPrecedes (M : Spacetime) (t : M.TimeOrientation)
+<pre class="lean-output">Hilbert6.Spacetime.causallyPrecedes_of_chronologicallyPrecedes (M : Spacetime) (t : M.TimeOrientation)
   {p q : M.Carrier} (h : p ≪[M, t] q) : p ≺[M, t] q</pre>
 
 It says that chronological precedence implies causal precedence: if $$p \ll q$$, then
@@ -1561,7 +1563,7 @@ live in any universe. A structure with such a field is one level higher:
 #check LocalNet
 ```
 
-<pre class="lean-output">Physicslib4.AQFT.HaagKastler.LocalNet.{u_1} : Type (u_1 + 1)</pre>
+<pre class="lean-output">Hilbert6.AQFT.HaagKastler.LocalNet.{u_1} : Type (u_1 + 1)</pre>
 
 `HaagKastlerNet` writes `LocalNet.{u}` for its field `U`, so that it, too, takes the universe as a
 parameter rather than fixing it. In practice the algebras lie in `Type`, which is `Type 0`, and
@@ -1661,7 +1663,7 @@ it.
 The simplest example is the predicate "is a diamond". Its signature, checked against the library:
 
 ```lean
-def Physicslib4.AQFT.HaagKastler.IsAlexandrovBasisSet
+def Hilbert6.AQFT.HaagKastler.IsAlexandrovBasisSet
     (B : Set StandardMinkowskiSpacetime.Carrier) : Prop
 ```
 
@@ -1688,7 +1690,7 @@ Nothing requires $$p \ll q$$, so the empty set is a diamond, as in chapter 1.
 The signature of Axiom 3 shows that it is a property of a net `U` together with isotony data `i`:
 
 ```lean
-def Physicslib4.AQFT.HaagKastler.LocalCommutativity
+def Hilbert6.AQFT.HaagKastler.LocalCommutativity
     (U : LocalNet) (i : Isotony U) : Prop
 ```
 
@@ -1727,7 +1729,7 @@ the statement may refer to it.
 
 ### 2.6.3 States
 
-The library's notion of state, `Physicslib4.GNS.State`, is a structure built on another one. For a
+The library's notion of state, `Hilbert6.GNS.State`, is a structure built on another one. For a
 type `A` with `[CStarAlgebra A]`, and without documentation comments:
 
 ```lean
@@ -1843,11 +1845,11 @@ C\*-algebra, so the library introduces `GNS.State`.
 ### 2.7.1 Namespaces
 
 Lean's names are hierarchical, like paths in a file system. The full name of the net is
-`Physicslib4.AQFT.HaagKastler.LocalNet`: the declaration `LocalNet` in the _namespace_
-`Physicslib4.AQFT.HaagKastler`. Source files open a namespace with `namespace … end`, and every
+`Hilbert6.AQFT.HaagKastler.LocalNet`: the declaration `LocalNet` in the _namespace_
+`Hilbert6.AQFT.HaagKastler`. Source files open a namespace with `namespace … end`, and every
 name declared inside receives the prefix. Three mechanisms keep the names short in use.
 
-* `open Physicslib4 Spacetime AQFT.HaagKastler`, as in [section 2](#lean-in-brief-types), makes the names in those
+* `open Hilbert6 Spacetime AQFT.HaagKastler`, as in [section 2](#lean-in-brief-types), makes the names in those
   namespaces available without prefix, until the end of the file or section. `open … in` does the
   same for the next command only, as in the `#print axioms` example of [section 1](#lean-in-brief-checking).
 * Dot notation, as in [section 2](#lean-in-brief-types): if `U : LocalNet`, then `U.algebra` means `LocalNet.algebra U`,
@@ -1871,8 +1873,8 @@ To find a theorem, there are four tools.
   closes the goal and suggests the proof it found.
 * The API documentation lists every declaration with its signature and docstring, organised by
   namespace and file: [Mathlib's](https://leanprover-community.github.io/mathlib4_docs/) and
-  [this library's](https://physicslib.github.io/physicslib4/docs/).
-* The [blueprint](https://physicslib.github.io/physicslib4/blueprint/) states each definition and
+  [this library's](https://hilbert6.org/docs/).
+* The [blueprint](https://hilbert6.org/blueprint/) states each definition and
   theorem of the project in ordinary mathematics. Each one names the Lean declarations that
   formalise it and links to their API documentation, and the dependency graph shows which are
   formalised. In the other direction, the docstrings in the library give the blueprint label.
@@ -1882,7 +1884,7 @@ blueprint label `def:isotony`, and the docstring of each field:
 
 <div class="namedocs" markdown="0">
 <p class="namedocs-kind">structure</p>
-<pre class="namedocs-signature">Physicslib4.AQFT.HaagKastler.Isotony.{u_1} (U : Physicslib4.AQFT.HaagKastler.LocalNet) : Type u_1</pre>
+<pre class="namedocs-signature">Hilbert6.AQFT.HaagKastler.Isotony.{u_1} (U : Hilbert6.AQFT.HaagKastler.LocalNet) : Type u_1</pre>
 <div class="namedocs-text">
 <p>Axiom 2 (isotony): a chosen unital *-monomorphism 𝔘(B₁) → 𝔘(B₂) for each inclusion of diamonds.</p>
 <p>An observable measurable in a diamond B₁ is also measurable in any larger diamond B₂ ⊇ B₁. Since
@@ -1900,21 +1902,21 @@ because it is an algebra homomorphism.</p>
 <p>Blueprint: def:isotony</p>
 </div>
 <p class="namedocs-section">Fields</p>
-<pre class="namedocs-field">map : ⦃B₁ B₂ : Set Physicslib4.StandardMinkowskiSpacetime.Carrier⦄ →
-  Physicslib4.AQFT.HaagKastler.IsAlexandrovBasisSet B₁ →
-    Physicslib4.AQFT.HaagKastler.IsAlexandrovBasisSet B₂ → B₁ ⊆ B₂ → U.algebra B₁ →⋆ₐ[ℂ] U.algebra B₂</pre>
+<pre class="namedocs-field">map : ⦃B₁ B₂ : Set Hilbert6.StandardMinkowskiSpacetime.Carrier⦄ →
+  Hilbert6.AQFT.HaagKastler.IsAlexandrovBasisSet B₁ →
+    Hilbert6.AQFT.HaagKastler.IsAlexandrovBasisSet B₂ → B₁ ⊆ B₂ → U.algebra B₁ →⋆ₐ[ℂ] U.algebra B₂</pre>
 <p class="namedocs-fielddoc">The embedding i(B₁, B₂) : 𝔘(B₁) → 𝔘(B₂) of a diamond B₁ into a diamond B₂ ⊇ B₁.</p>
-<pre class="namedocs-field">injective : ∀ ⦃B₁ B₂ : Set Physicslib4.StandardMinkowskiSpacetime.Carrier⦄
-  (h₁ : Physicslib4.AQFT.HaagKastler.IsAlexandrovBasisSet B₁)
-  (h₂ : Physicslib4.AQFT.HaagKastler.IsAlexandrovBasisSet B₂) (h : B₁ ⊆ B₂), Function.Injective ⇑(self.map h₁ h₂ h)</pre>
+<pre class="namedocs-field">injective : ∀ ⦃B₁ B₂ : Set Hilbert6.StandardMinkowskiSpacetime.Carrier⦄
+  (h₁ : Hilbert6.AQFT.HaagKastler.IsAlexandrovBasisSet B₁)
+  (h₂ : Hilbert6.AQFT.HaagKastler.IsAlexandrovBasisSet B₂) (h : B₁ ⊆ B₂), Function.Injective ⇑(self.map h₁ h₂ h)</pre>
 <p class="namedocs-fielddoc">Each embedding is injective.</p>
-<pre class="namedocs-field">map_self : ∀ ⦃B : Set Physicslib4.StandardMinkowskiSpacetime.Carrier⦄ (h : Physicslib4.AQFT.HaagKastler.IsAlexandrovBasisSet B),
+<pre class="namedocs-field">map_self : ∀ ⦃B : Set Hilbert6.StandardMinkowskiSpacetime.Carrier⦄ (h : Hilbert6.AQFT.HaagKastler.IsAlexandrovBasisSet B),
   self.map h h ⋯ = StarAlgHom.id ℂ (U.algebra B)</pre>
 <p class="namedocs-fielddoc">The identity law: the embedding of a diamond in itself is the identity.</p>
-<pre class="namedocs-field">map_comp : ∀ ⦃B₁ B₂ B₃ : Set Physicslib4.StandardMinkowskiSpacetime.Carrier⦄
-  (h₁ : Physicslib4.AQFT.HaagKastler.IsAlexandrovBasisSet B₁)
-  (h₂ : Physicslib4.AQFT.HaagKastler.IsAlexandrovBasisSet B₂)
-  (h₃ : Physicslib4.AQFT.HaagKastler.IsAlexandrovBasisSet B₃) (h₁₂ : B₁ ⊆ B₂) (h₂₃ : B₂ ⊆ B₃),
+<pre class="namedocs-field">map_comp : ∀ ⦃B₁ B₂ B₃ : Set Hilbert6.StandardMinkowskiSpacetime.Carrier⦄
+  (h₁ : Hilbert6.AQFT.HaagKastler.IsAlexandrovBasisSet B₁)
+  (h₂ : Hilbert6.AQFT.HaagKastler.IsAlexandrovBasisSet B₂)
+  (h₃ : Hilbert6.AQFT.HaagKastler.IsAlexandrovBasisSet B₃) (h₁₂ : B₁ ⊆ B₂) (h₂₃ : B₂ ⊆ B₃),
   (self.map h₂ h₃ h₂₃).comp (self.map h₁ h₂ h₁₂) = self.map h₁ h₃ ⋯</pre>
 <p class="namedocs-fielddoc">The composition law: for B₁ ⊆ B₂ ⊆ B₃, the embedding of B₁ in B₃ is the composite of the
 embeddings of B₁ in B₂ and of B₂ in B₃.</p>
@@ -1964,7 +1966,7 @@ Using the naming convention, say what the library's theorem
 #check chronologicalFuture_subset_causalFuture
 ```
 
-<pre class="lean-output">Physicslib4.Spacetime.chronologicalFuture_subset_causalFuture (M : Spacetime) (t : M.TimeOrientation) (p : M.Carrier) :
+<pre class="lean-output">Hilbert6.Spacetime.chronologicalFuture_subset_causalFuture (M : Spacetime) (t : M.TimeOrientation) (p : M.Carrier) :
   M.chronologicalFuture t p ⊆ M.causalFuture t p</pre>
 
 </details>
@@ -2004,7 +2006,7 @@ blueprint entry that it formalises, so that you can find the statement in ordina
 All code below uses the short names made available by
 
 ```lean
-open Physicslib4 Spacetime AQFT.HaagKastler
+open Hilbert6 Spacetime AQFT.HaagKastler
 open scoped Pointwise
 ```
 
@@ -2170,7 +2172,7 @@ The existence of this term is the theorem that the axioms are consistent:
 #check nonempty_haagKastlerNet
 ```
 
-<pre class="lean-output">Physicslib4.AQFT.HaagKastler.nonempty_haagKastlerNet : Nonempty HaagKastlerNet</pre>
+<pre class="lean-output">Hilbert6.AQFT.HaagKastler.nonempty_haagKastlerNet : Nonempty HaagKastlerNet</pre>
 
 `Nonempty T` says that the type `T` has at least one term; the proof is `⟨trivialHaagKastlerNet⟩`.
 The algebras of the trivial net lie in `Type`, so the theorem is stated for `HaagKastlerNet.{0}`
@@ -2194,7 +2196,7 @@ The curved-spacetime axioms of chapter 1 have their own trivial net,
 #check AQFT.HaagKastlerCurved.trivialHaagKastlerNet
 ```
 
-<pre class="lean-output">Physicslib4.AQFT.HaagKastlerCurved.trivialHaagKastlerNet.{u} (M : AQFT.HaagKastlerCurved.LorentzianSpacetime) :
+<pre class="lean-output">Hilbert6.AQFT.HaagKastlerCurved.trivialHaagKastlerNet.{u} (M : AQFT.HaagKastlerCurved.LorentzianSpacetime) :
   AQFT.HaagKastlerCurved.HaagKastlerNet M</pre>
 
 It takes as argument an interface, `HaagKastlerCurved.LorentzianSpacetime`, recording only what
@@ -2453,7 +2455,7 @@ for all from the existence theorem by `Classical.choice`, and the vacuum is a pr
 #check HaagKastlerNet.IsVacuumState
 ```
 
-<pre class="lean-output">Physicslib4.AQFT.HaagKastler.HaagKastlerNet.IsVacuumState.{u} (N : HaagKastlerNet)
+<pre class="lean-output">Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsVacuumState.{u} (N : HaagKastlerNet)
   (ftl : (ℝ → InhomogeneousLorentzGroup) → Prop) (ω : GNS.State N.quasilocal.carrier) : Prop</pre>
 
 The predicate `N.IsVacuumState ftl ω` has the two parts of chapter 1: `ω` is invariant under the
@@ -2675,7 +2677,7 @@ For a Haag–Kastler net `N`, the quasilocal algebra is `N.quasilocal`, a struct
 #check QuasilocalAlgebra.ι_inclusion
 ```
 
-<pre class="lean-output">Physicslib4.AQFT.HaagKastler.QuasilocalAlgebra.ι_inclusion.{u} {U : LocalNet} {i : Isotony U}
+<pre class="lean-output">Hilbert6.AQFT.HaagKastler.QuasilocalAlgebra.ι_inclusion.{u} {U : LocalNet} {i : Isotony U}
   (self : QuasilocalAlgebra U i) ⦃B₁ B₂ : Set StandardMinkowskiSpacetime.Carrier⦄ (hB₁ : IsAlexandrovBasisSet B₁)
   (hB₂ : IsAlexandrovBasisSet B₂) (h : B₁ ⊆ B₂) (a : U.algebra B₁) : (self.ι hB₂) ((i.map hB₁ hB₂ h) a) = (self.ι hB₁) a</pre>
 
@@ -2981,7 +2983,7 @@ the five conditions of a causal trip segment: `lorentzPath_isCausal`,
 #check causalSegmentPrecedes_smul
 ```
 
-<pre class="lean-output">Physicslib4.causalSegmentPrecedes_smul (g : InhomogeneousLorentzGroup) {p q : StandardMinkowskiSpacetime.Carrier}
+<pre class="lean-output">Hilbert6.causalSegmentPrecedes_smul (g : InhomogeneousLorentzGroup) {p q : StandardMinkowskiSpacetime.Carrier}
   (h : StandardMinkowskiSpacetime.CausalSegmentPrecedes standardMinkowskiTimeOrientation p q) :
   StandardMinkowskiSpacetime.CausalSegmentPrecedes standardMinkowskiTimeOrientation (g • p) (g • q)</pre>
 
@@ -3290,7 +3292,7 @@ is built. Lean code is checked against the library, as in chapters 2 and 3. The 
 the short names of chapter 3:
 
 ```lean
-open Physicslib4 Spacetime AQFT.HaagKastler
+open Hilbert6 Spacetime AQFT.HaagKastler
 open scoped ComplexOrder
 ```
 
@@ -3311,8 +3313,8 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
 and a new terminal. With `git` installed, fetch the library and build it:
 
 ```bash
-git clone https://github.com/physicslib/physicslib4.git
-cd physicslib4
+git clone https://github.com/hilbert6/hilbert6.git
+cd hilbert6
 lake exe cache get
 lake build
 ```
@@ -3332,8 +3334,8 @@ A build that ends without errors has checked every proof in the library.
 ### 4.1.2 The editor
 
 The standard editor is [VS Code](https://code.visualstudio.com/) with the _Lean 4_ extension.
-Open the folder `physicslib4` itself, so that the extension finds `lean-toolchain`, and then a
-library file, say `Physicslib4/AQFT/HaagKastler/Net.lean`, the home of chapter 3's trivial net.
+Open the folder `hilbert6` itself, so that the extension finds `lean-toolchain`, and then a
+library file, say `Hilbert6/AQFT/HaagKastler/Net.lean`, the home of chapter 3's trivial net.
 A Lean server starts, loads the file's imports (seconds, once `lake build` has run) and checks the
 file as you type. Three things are then at hand.
 
@@ -3353,13 +3355,13 @@ A file sees changes to the files it imports once they are saved and its server i
 Create a file at the root of the repository, say `Playground.lean`, and start it with
 
 ```lean
-import Physicslib4
+import Hilbert6
 
-open Physicslib4 Spacetime AQFT.HaagKastler
+open Hilbert6 Spacetime AQFT.HaagKastler
 open scoped ComplexOrder InnerProductSpace
 ```
 
-`import Physicslib4` loads the whole library, and Mathlib with it. Below, paste an exercise from
+`import Hilbert6` loads the whole library, and Mathlib with it. Below, paste an exercise from
 chapter 2 or 3, together with any definition from the text it uses, such as chapter 3's
 `identityState`, and replace the `sorry` by a proof. The file is yours; do not commit it.
 
@@ -3381,7 +3383,7 @@ that it fails to check, and the build stops there.
 <div class="exercise" markdown="1">
 <p class="exercise-label">Exercise</p>
 
-_Needs a local setup._ Build the library, open `Physicslib4/AQFT/HaagKastler/Net.lean`, and find
+_Needs a local setup._ Build the library, open `Hilbert6/AQFT/HaagKastler/Net.lean`, and find
 the proof of `trivialLocalNet_localCommutativity`. Put the cursor after `intro` and read the goal
 in the infoview. Then replace `@mul_comm ℂ _ _ _` by `mul_comm` and read the error.
 
@@ -3440,11 +3442,11 @@ says what its blueprint entry says, so it is checked against the blueprint, and 
 
 The repository has four parts.
 
-* `Physicslib4/`: the library, by subject. `Spacetime/` and `Geometry/` hold spacetimes, their
+* `Hilbert6/`: the library, by subject. `Spacetime/` and `Geometry/` hold spacetimes, their
   causal structure and the Alexandrov topology; `GNS/` states and the GNS construction;
   `Spectral/` and `Operators/` the spectral theorems, Stone's theorem and operator algebra;
   `Analysis/` supporting analysis; `AQFT/HaagKastler/` and `AQFT/HaagKastlerCurved/` the axioms
-  in Minkowski and in curved spacetime. The file `Physicslib4.lean` imports every file of the
+  in Minkowski and in curved spacetime. The file `Hilbert6.lean` imports every file of the
   library.
 * `blueprint/src/`: the blueprint's LaTeX source; chapter 10 is in `sections/sec10/`, one file per
   section.
@@ -3485,8 +3487,8 @@ blueprint entries does it use?
 
 The entry names two declarations, `HaagKastlerNet.einstein_causality` and
 `HaagKastlerNet.exists_gns_einstein_causality`, both in the namespace
-`Physicslib4.AQFT.HaagKastler` and in the file
-`Physicslib4/AQFT/HaagKastler/EinsteinCausality.lean`.
+`Hilbert6.AQFT.HaagKastler` and in the file
+`Hilbert6/AQFT/HaagKastler/EinsteinCausality.lean`.
 It uses `def:haag-kastler-net`, `thrm:gns-construction-theorem` and `def:state`: the edges into
 its node in the dependency graph.
 
@@ -3538,9 +3540,9 @@ it tells you which lemmas the Lean proof needs.
 ### 4.3.2 Translate it into Lean
 
 The statement goes in the library next to what it uses. Here that is a new file,
-`Physicslib4/AQFT/HaagKastler/TrivialState.lean`, which imports the files that define the trivial
-net and `GNS.State.comp`, opens `namespace Physicslib4.AQFT.HaagKastler` like its neighbours, and
-is added to `Physicslib4.lean`. The two claims, with `sorry` for their proofs:
+`Hilbert6/AQFT/HaagKastler/TrivialState.lean`, which imports the files that define the trivial
+net and `GNS.State.comp`, opens `namespace Hilbert6.AQFT.HaagKastler` like its neighbours, and
+is added to `Hilbert6.lean`. The two claims, with `sorry` for their proofs:
 
 ```lean
 example (x : trivialHaagKastlerNet.quasilocal.carrier) :
@@ -3698,7 +3700,7 @@ unknown terms, such as `closure ?s ⊆ ?t`, narrow the search further.
 
 ### 4.4.4 Documentation and sources
 
-The [API documentation](https://physicslib.github.io/physicslib4/docs/) lists each declaration of
+The [API documentation](https://hilbert6.org/docs/) lists each declaration of
 the library, and Mathlib's lists each of Mathlib's, with its docstring and a link to its source.
 From the blueprint, each entry links to the documentation of its Lean declarations, so a concept
 you know in mathematics leads to its Lean name. Finally, the sources are on your disk: Mathlib is
@@ -4071,9 +4073,9 @@ The blueprint entry then gets its links and its marks:
 ```latex
 \begin{proposition}[The State of the Trivial Net]
     \label{prpstn:trivial-net-state}
-    \lean{Physicslib4.AQFT.HaagKastler.trivial_exists_scalar,
-      Physicslib4.AQFT.HaagKastler.trivialNetState}
-    \leanfile{Physicslib4/AQFT/HaagKastler/TrivialState.lean}
+    \lean{Hilbert6.AQFT.HaagKastler.trivial_exists_scalar,
+      Hilbert6.AQFT.HaagKastler.trivialNetState}
+    \leanfile{Hilbert6/AQFT/HaagKastler/TrivialState.lean}
     \uses{def:state, def:quasilocal-algebra}
     \leanok
     ...
@@ -4178,7 +4180,7 @@ GitHub. It checks, in order:
 * that it passes the linters of Mathlib's companion library Batteries (`lake lint`): every
   definition has a docstring, no argument is unused, `simp` lemmas are in the right form, and so
   on;
-* that `Physicslib4.lean` imports every file of the library (`lake exe mk_all --check`), so a new
+* that `Hilbert6.lean` imports every file of the library (`lake exe mk_all --check`), so a new
   file must be added there;
 * that every Lean name in a blueprint `\lean{…}` exists (`checkdecls`, from the package of the
   same name);
@@ -4233,22 +4235,22 @@ its "new members" and "Is there code for X?" channels, answers questions about L
 usually within hours; a question with a short complete example that shows the problem gets the
 best answers. Questions and proposals about this project, including proposed changes to its
 definitions, go to the
-[repository's issues](https://github.com/physicslib/physicslib4/issues).
+[repository's issues](https://github.com/hilbert6/hilbert6/issues).
 
 <div class="exercise" markdown="1">
 <p class="exercise-label">Exercise</p>
 
-You add the file `Physicslib4/AQFT/HaagKastler/TrivialState.lean` of the worked project, with a
+You add the file `Hilbert6/AQFT/HaagKastler/TrivialState.lean` of the worked project, with a
 docstring on `trivialNetState` that reads "The state is now proved unique." You forget to add the
-file to `Physicslib4.lean`. Which checks fail?
+file to `Hilbert6.lean`. Which checks fail?
 
 <details class="solution" markdown="1">
 <summary>Solution</summary>
 
-Two. `lake exe mk_all --check` fails, because `Physicslib4.lean` does not import the new file. And
+Two. `lake exe mk_all --check` fails, because `Hilbert6.lean` does not import the new file. And
 `scripts/check_temporal_wording.py` fails on "now proved", which narrates history; the docstring
 should say "The state is unique." Note that `lake build` passes: it builds only what
-`Physicslib4.lean` imports, so the new file is not even compiled, and an error in it would go
+`Hilbert6.lean` imports, so the new file is not even compiled, and an error in it would go
 unnoticed, which is one reason for the import check. If the blueprint entry of section 6 is
 already in place, `checkdecls` fails too: its `\lean{…}` names are declared in a file that is not
 built.
@@ -4269,7 +4271,7 @@ blueprint as well as the Lean. Some directions, from small to large:
 * _A net with quantum physics in it._ The free scalar field, as a net of Weyl algebras with its
   Fock vacuum, would be the first model whose local algebras are not commutative.
 * _Restrictions._ A declaration that is less general than intended says so in a
-  `**Restriction:**` line, naming what it waits on; `grep -rn "Restriction:" Physicslib4` lists
+  `**Restriction:**` line, naming what it waits on; `grep -rn "Restriction:" Hilbert6` lists
   them, and each is a ready-made project. The search can come back empty, when every declaration
   has its intended general form.
 * _Mathlib._ Results proved here that are not about physics, such as the extension of a
