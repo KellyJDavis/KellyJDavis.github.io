@@ -1,0 +1,13 @@
+---
+title: "h6: A Lean 4 formalisation of axiomatic physical theories"
+collection: publications
+category: manuscripts
+permalink: /publication/2026-h6-a-lean-4-formalisation-of-axiomatic-physical-theories
+excerpt: 'In 1900 David Hilbert asked, as the sixth of his famous problems, for the axioms of physics to be treated mathematically, in the way he had treated the axioms of geometry. This article introduces hilbert6 (h6 for short), an open-source library for the Lean 4 proof assistant whose purpose is to answer that request in a form a computer can check.'
+date: 2026-12-03
+venue: 'Comput. Phys. Commun. (Under Review)'
+paperurl: 'https://hilbert6.org/papers/hilbert6.pdf'
+citation: 'Kelly Davis. (2026). &quot;h6&colon; A Lean 4 formalisation of axiomatic physical theories&quot; <i>Comput. Phys. Commun. (Under Review)</i>.'
+---
+
+In 1900 David Hilbert asked, as the sixth of his famous problems, for the axioms of physics to be treated mathematically, in the way he had treated the axioms of geometry. This article introduces hilbert6 (h6 for short), an open-source library for the Lean 4 proof assistant whose purpose is to answer that request in a form a computer can check. The library is a home for axiomatic physical theories, each stated as an explicit axiom system whose consequences are proved in Lean and checked by machine. The first theory in the library is algebraic quantum field theory. Others are planned, each with its own axioms: locally covariant and topological quantum field theory, axiomatic quantum mechanics in its pure-state and density-operator forms, and more. In hilbert6 the axioms of a theory are the fields of a Lean structure, and every theorem about the theory takes that structure as a hypothesis, so every assumption behind a result appears in its statement. We contrast this with Physlib (formerly PhysLean), which deliberately does not tie itself to physics axiomatisations. Lean checks Physlib's proofs just as strictly, but Physlib's physical assumptions are spread through definitions across the library instead of being concentrated in axioms. We argue that concentrating them in explicit axioms is what will let physics share fully in the change that the combination of Lean and large language models is bringing to mathematics. The project rests on two pillars: formalising physics in Lean, and using AI to discover new physics by a cycle of derivation, comparison with experiment, and revision of the axioms. The second pillar depends on the first: a formal proof names the hypotheses it uses, which narrows the search for an axiom at fault. The library's website is [hilbert6](https://hilbert6.org) and its source code is at [hilbert6/hilbert6](https://github.com/hilbert6/hilbert6).
